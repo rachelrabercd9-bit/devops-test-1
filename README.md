@@ -1,42 +1,42 @@
-# תשתית Terraform – פרויקט מיני
 
-## סקירה כללית
-פרויקט זה מדגים הקמת תשתית ענן באמצעות Terraform, תוך שימוש במבנה מודולרי ועמידה ב-Best Practices.
-המטרה היא להציג הבנה ארכיטקטונית, חלוקת אחריות נכונה ויכולת תחזוקה עתידית – ולא מימוש Production מלא.
+# Terraform Infrastructure – Mini Project
 
-## ארכיטקטורה כללית
-התשתית מחולקת למודולים נפרדים:
-- **Network** – יצירת VPC ותתי־רשתות ציבוריות ופרטיות
-- **EKS** – הקמת Kubernetes Cluster מנוהל עם Node Group אחד
-- **S3** – יצירת Bucket עם הצפנה בצד השרת
+## Overview
+This project demonstrates a modular Terraform setup for provisioning cloud infrastructure on AWS.
+The goal is to show understanding of structure, modularity, and best practices rather than a fully production-ready implementation.
 
-הפרדה זו מאפשרת קריאות קוד גבוהה, שימוש חוזר והרחבה עתידית קלה.
+## Architecture
+The infrastructure is divided into independent modules:
+- **Network module** – VPC and public/private subnets
+- **EKS module** – Managed Kubernetes cluster with a single node group
+- **S3 module** – Encrypted S3 bucket
 
-## פירוט המודולים
+This separation improves readability, reuse, and long-term maintainability.
 
-### מודול Network
-אחראי על יצירת שכבת הרשת (VPC ו-Subnets).
-הפרדת הרשת למודול עצמאי מאפשרת שימוש חוזר בתשתית עבור שירותים נוספים וסביבות שונות.
+## Modules Description
 
-### מודול EKS
-אחראי על הקמת Kubernetes Cluster מנוהל תוך שימוש בתתי־הרשתות הפרטיות ממודול הרשת.
-המודול נשמר פשוט בכוונה, על מנת להדגים מבנה נכון מבלי להיכנס למורכבויות IAM שאינן נדרשות במסגרת המטלה.
+### Network Module
+Responsible for creating the VPC and subnets.
+Keeping networking isolated allows reuse across multiple services and environments.
 
-### מודול S3
-אחראי על יצירת S3 Bucket עם Server-Side Encryption.
-ה-Bucket יכול לשמש בעתיד לאחסון Artifacts, גיבויים או לוגים.
+### EKS Module
+Creates an EKS cluster using private subnets from the Network module.
+The module is intentionally simplified to focus on structure rather than IAM complexity.
 
-## שימוש ב-Variables ו-Outputs
-- Variables משמשים למניעת Hardcoding ולהתאמת התשתית לסביבות שונות.
-- Outputs מאפשרים העברת ערכים בין מודולים, לדוגמה:
-  - Subnet IDs ממודול Network למודול EKS
-  - שם ה-Bucket לשימוש עתידי
+### S3 Module
+Creates an S3 bucket with server-side encryption enabled.
+The bucket can be used for artifacts, backups, or logs.
 
-## שיקולי תכנון
-- מבנה מודולרי בהתאם ל-Terraform Best Practices
-- הפרדה ברורה בין Network, Compute ו-Storage
-- קוד קריא, פשוט וקל להרחבה
-- הקוד נכתב לצורך הדגמת חשיבה תשתיתית ולא כמימוש Production מלא
+## Variables and Outputs
+- Variables are used to avoid hardcoding values and allow environment flexibility.
+- Outputs are used to pass shared resources (such as subnet IDs) between modules.
 
-## סביבת עבודה
-הקוד נכתב ונערך באמצעות VS Code.
+## Design Considerations
+- Modular structure following Terraform best practices
+- Clear separation of concerns
+- Focus on readability and maintainability
+- Not intended to be fully production-hardened
+
+## Tooling
+The project was written and edited using VS Code.
+
